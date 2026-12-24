@@ -2,18 +2,18 @@ from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
-# SQLALCHEMY_DATABASE_URL = "sqlite:///./todosapp.db"
-SQLALCHEMY_DATABASE_URL = (
-    "postgresql://postgres:admin@localhost/TodoApplicationDatabase"
-)
-
-# the entry point to your database - SQLite3
-# engine = create_engine(
-#     SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False}
+SQLALCHEMY_DATABASE_URL = "sqlite:///./todosapp.db"
+# SQLALCHEMY_DATABASE_URL = (
+#     "postgresql://postgres:admin@localhost/TodoApplicationDatabase"
 # )
 
+# the entry point to your database - SQLite3
+engine = create_engine(
+    SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False}
+)
+
 # PostgreSQL
-engine = create_engine(SQLALCHEMY_DATABASE_URL)
+# engine = create_engine(SQLALCHEMY_DATABASE_URL)
 
 
 # creates a "factory" for making Sessions. A Session is like a single conversation or
